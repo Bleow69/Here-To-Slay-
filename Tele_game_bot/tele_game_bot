@@ -1,0 +1,47 @@
+here_to_slay_bot/
+│
+├── bot/                # Telegram interface layer
+├── game/               # Core game engine
+├── cards/              # Card definitions and effects
+├── players/            # Player state and hero logic
+├── turn_system/        # Turn lifecycle and action resolution
+├── combat/             # Monster & party combat resolution
+├── effects/            # Effect resolution engine
+├── state/              # Game state management
+├── persistence/        # Database layer
+├── services/           # High-level orchestration services
+├── config/
+└── main.py
+
+
+#Module boundaries 
+┌──────────────────────────────┐
+│  Telegram Interface Layer    │
+├──────────────────────────────┤
+│  Application Layer (Services)│
+├──────────────────────────────┤
+│  Domain Layer (Pure Game)    │
+├──────────────────────────────┤
+│  Infrastructure Layer        │
+└──────────────────────────────┘
+
+#Event-Driven Architecture (EDA)
+
+
+#bot.py
+──────────────────────────────
+#TelegramBotApp - Initializes PTB application, Registers handlers, Middleware injection
+#CommandRouter - Routes commands (e.g /start, /create, /join) to handlers and delegates to GameService 
+#CallbackRouter - Routes callback queries (e.g button presses) and routes by callback prefix (e.g Play_Card, Roll_Dice)
+#PrivateChatHandler - Handles private chat interactions (e.g game setup, personal stats)
+#GroupChatHandler - Handles group chat interactions (e.g game actions, turn notifications)
+
+Middleware conceptually:
+Incoming Update
+    ↓
+[Middleware Layer]
+    ↓
+Command / Callback Handler
+
+
+
